@@ -1,0 +1,26 @@
+name: CI Java Maven matrix version
+
+on:
+  push:
+    branches: [main]
+jobs:
+  validate:
+  runs-on: ubuntu-latest
+  strategy:
+  fail-fast: false
+  matrix:
+    java-version: ["17","21","25"]
+  steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+    - name: Set Up JDK ${{matrix.java-versoin}}
+      uses: actions/checkout@v4
+      with:
+        java-version: ${{matrix.java-version}}
+        distribution: temurin
+        cache: maven
+
+    - name: Build and test with maven
+      run: mvn -B verify
+      
+    
