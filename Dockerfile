@@ -1,19 +1,22 @@
-FROM eclipse-temurin:25-jre-alpine
+# Build stage
+FROM eclipse-temurin:21-jdk-alpine AS build
+WORKDIR /app
+COPY . .
+RUN chmod +x mvnw && ./mvnw clean package -DskipTests -B
+
+# Run stage - alpine has significantly fewer CVEs than ubuntu/jammy
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
+# Pull latest security patches for OS libraries
 RUN apk update && apk upgrade --no-cache
-RUN apk add --no-cache curl
-RUN addgroup -S appuser && adduser -S -G appuser appuser
 
-# FIX: Separate the copy commands cleanly
-COPY traklead-click.jar traklead-click.jar
-COPY traklead-server.jar app.jar
-COPY GeoLite2-Country.mmdb GeoLite2-Country.mmdb
+# Create a non-root user for security (Alpine uses addgroup/adduser instead of groupadd/useradd)
+RUN addgroup -S devsecops && adduser -S -G devsecops devsecops
+USER devsecops
 
-# Ensure the non-root user owns the files
-RUN chown -R appuser:appuser /app
-USER appuser
+# Copy only the built artifact
+COPY --from=build /app/target/*.jar app.jar
 
-EXPOSE 9191
-
-ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-jar", "app.jar"]
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
