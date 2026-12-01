@@ -1,8 +1,9 @@
 name: CI Java Maven matrix version
 
 on:
-  push:
-    branches: [main]
+  #push:
+#    branches: [main]  
+  workflow_dispatch: 
 jobs:
   validate:
   runs-on: ubuntu-latest
