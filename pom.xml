@@ -3,13 +3,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <!-- your groupId, artifactId, version, dependencies, etc. stay as they are -->
+  <groupId>com.example</groupId>
+  <artifactId>github-actions-practice</artifactId>
+  <version>1.0-SNAPSHOT</version>
 
   <build>
     <plugins>
-      <!-- your existing plugins, e.g. maven-compiler-plugin or spring-boot-maven-plugin -->
-
-      <plugin>
+      <!-- the checkstyle <plugin> block goes here -->
+       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-checkstyle-plugin</artifactId>
         <version>3.6.0</version>
