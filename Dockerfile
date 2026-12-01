@@ -1,21 +1,18 @@
 # Build stage
-FROM eclipse-temurin:21-jdk-alpine AS build
-WORKDIR /app
-COPY . .
-RUN chmod +x mvnw && ./mvnw clean package -DskipTests -B
-
-# Run stage - alpine has significantly fewer CVEs than ubuntu/jammy
-FROM eclipse-temurin:21-jre-alpine
+FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
 
-# Pull latest security patches for OS libraries
-RUN apk update && apk upgrade --no-cache
+# Copy the POM first so dependencies are cached between builds
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
 
-# Create a non-root user for security (Alpine uses addgroup/adduser instead of groupadd/useradd)
-RUN addgroup -S devsecops && adduser -S -G devsecops devsecops
-USER devsecops
+COPY src ./src
+RUN mvn -B package -DskipTests
 
-# Copy only the built artifact
+# Runtime stage
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+
 COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
