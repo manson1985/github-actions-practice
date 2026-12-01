@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Manish Kumar Vishwakarma — AWS Cloud & DevOps Engineer portfolio.">
+<title>Manish Kumar Vishwakarma | AWS Cloud & DevOps</title>
+<style>
+:root{
+  --bg:#060816;
+  --bg2:#0b1024;
+  --text:#eef2ff;
+  --muted:#aab4d0;
+  --line:rgba(255,255,255,.12);
+  --glass:rgba(255,255,255,.065);
+  --glass2:rgba(255,255,255,.095);
+  --accent:#7c8cff;
+  --accent2:#55e6c1;
+  --accent3:#c084fc;
+  --shadow:0 24px 80px rgba(0,0,0,.38);
+  --radius:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--text); background:
+    radial-gradient(circle at 15% 10%,rgba(124,140,255,.18),transparent 28%),
+    radial-gradient(circle at 85% 18%,rgba(85,230,193,.11),transparent 25%),
+    radial-gradient(circle at 55% 75%,rgba(192,132,252,.09),transparent 28%),
+    var(--bg);
+  line-height:1.6; overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+.nav{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;
+  width:min(1100px,92%);padding:12px 16px;border:1px solid var(--line);
+  background:rgba(8,12,30,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-radius:999px;box-shadow:0 12px 50px rgba(0,0,0,.25);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:800;letter-spacing:-.04em}.logo span{color:var(--accent2)}
+.nav-links{display:flex;gap:5px;align-items:center}
+.nav-links a{padding:9px 13px;color:var(--muted);font-size:.9rem;border-radius:999px;transition:.25s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.nav-cta{padding:9px 15px;border-radius:999px;background:var(--text);color:#070918;font-weight:750;font-size:.86rem}
+.hero{min-height:100vh;display:grid;place-items:center;padding:150px 0 80px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid var(--line);background:var(--glass);border-radius:999px;color:#cdd5ef;font-size:.82rem;margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 18px var(--accent2);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.45;transform:scale(.75)}}
+h1{font-size:clamp(3.3rem,7vw,6.5rem);line-height:.94;letter-spacing:-.075em;max-width:850px}
+.gradient{background:linear-gradient(110deg,#fff 5%,#9eaaff 48%,#55e6c1 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.12rem;color:var(--muted);max-width:700px;margin:25px 0 32px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:14px;border:1px solid var(--line);transition:.3s;cursor:pointer}
+.btn.primary{background:var(--text);color:#070918;font-weight:800}
+.btn.secondary{background:var(--glass);color:var(--text)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(0,0,0,.25);border-color:rgba(255,255,255,.25)}
+
+.profile-wrap{display:flex;justify-content:center;align-items:center;margin-bottom:24px}
+.profile-ring{width:178px;height:178px;border-radius:50%;padding:5px;background:linear-gradient(135deg,rgba(124,140,255,.95),rgba(85,230,193,.85),rgba(192,132,252,.8));box-shadow:0 0 55px rgba(124,140,255,.22),0 18px 50px rgba(0,0,0,.35)}
+.profile-photo{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid rgba(7,9,24,.8);display:block}
+.hero-intro{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.github-badge{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#dce3f8;font-size:.84rem}.github-badge:hover{color:var(--accent2)}
+.project-grid-wide{grid-template-columns:repeat(3,1fr)}
+.project.featured{grid-column:span 2}.project.aiops{background:linear-gradient(145deg,rgba(124,140,255,.12),rgba(85,230,193,.055))}
+.ai-flow{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.ai-flow span{font-family:ui-monospace,monospace;font-size:.72rem;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.16)}
+@media(max-width:850px){.hero-intro{grid-template-columns:1fr}.profile-wrap{justify-content:flex-start}.project-grid-wide{grid-template-columns:1fr}.project.featured{grid-column:span 1}}
+.hero-card{
+  position:relative;min-height:390px;border:1px solid var(--line);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+  backdrop-filter:blur(18px);box-shadow:var(--shadow);padding:25px;overflow:hidden;transform:rotate(2deg);
+}
+.hero-card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--accent);filter:blur(80px);opacity:.18;top:-80px;right:-60px}
+.terminal{height:100%;min-height:335px;border:1px solid var(--line);background:rgba(0,0,0,.25);border-radius:22px;padding:20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d2ee;font-size:.84rem}
+.terminal-top{display:flex;gap:7px;margin-bottom:22px}.terminal-top i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
+.prompt{color:var(--accent2)}.cmd{color:#fff}.comment{color:#687394}.key{color:#9eaaff}
+section{padding:110px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
+.kicker{color:var(--accent2);font-size:.8rem;text-transform:uppercase;letter-spacing:.18em;font-weight:800}
+h2{font-size:clamp(2.1rem,4vw,3.4rem);line-height:1;letter-spacing:-.055em;margin-top:10px}
+.section-head p{max-width:480px;color:var(--muted)}
+.glass{
+  border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(16px);border-radius:var(--radius);
+  box-shadow:var(--shadow);transition:.35s;
+}
+.glass:hover{transform:translateY(-7px);background:var(--glass2);border-color:rgba(255,255,255,.2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-card{padding:30px}.about-card p{color:var(--muted);margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(0,0,0,.13)}
+.stat strong{display:block;font-size:1.8rem}.stat span{color:var(--muted);font-size:.82rem}
+.skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.chip{padding:9px 12px;border:1px solid var(--line);border-radius:999px;color:#d9e0f5;background:rgba(255,255,255,.04);font-size:.83rem;transition:.25s}
+.chip:hover{transform:translateY(-3px);border-color:rgba(85,230,193,.5);color:#fff}
+.timeline{display:grid;gap:16px}
+.timeline-card{padding:27px;display:grid;grid-template-columns:170px 1fr;gap:25px}
+.date{color:var(--accent2);font-size:.83rem;font-weight:750}
+.role{font-size:1.25rem;font-weight:800}.company{color:#c2cbea;margin:2px 0 12px}
+.timeline-card ul{padding-left:18px;color:var(--muted)}.timeline-card li{margin:5px 0}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project{padding:27px;min-height:260px;position:relative;overflow:hidden}
+.project-number{font-size:.78rem;color:var(--accent2);font-family:monospace}
+.project h3{font-size:1.35rem;margin:30px 0 10px}.project p{color:var(--muted);font-size:.92rem}
+.project:after{content:"↗";position:absolute;right:24px;top:22px;font-size:1.4rem;color:#7f89a9;transition:.3s}
+.project:hover:after{transform:translate(4px,-4px);color:var(--accent2)}
+.project:hover h3{color:#fff}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cert,.edu{padding:25px}.cert strong,.edu strong{display:block;font-size:1.05rem}.cert span,.edu span{color:var(--muted);font-size:.88rem}
+.contact{padding:50px;text-align:center;position:relative;overflow:hidden}
+.contact:before{content:"";position:absolute;width:400px;height:220px;border-radius:50%;background:var(--accent3);filter:blur(110px);opacity:.12;left:50%;top:-100px;transform:translateX(-50%)}
+.contact p{color:var(--muted);max-width:620px;margin:14px auto 28px}
+footer{padding:35px 0 50px;color:#727c9a;font-size:.82rem;text-align:center}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+@media(max-width:850px){
+  .nav-links{display:none}.hero-grid,.about-grid,.two-col{grid-template-columns:1fr}.hero{padding-top:130px}
+  .hero-card{max-width:650px;width:100%;margin:auto}.projects{grid-template-columns:1fr}.timeline-card{grid-template-columns:1fr;gap:8px}
+  .section-head{display:block}.section-head p{margin-top:18px}.stats{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  section{padding:80px 0}.hero p{font-size:1rem}.contact{padding:32px 20px}
+  .actions .btn{width:100%;justify-content:center}.hero-card{min-height:330px}.terminal{min-height:275px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top">Manish Kumar Vishwakarma<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="https://github.com/manishvishwakarma89" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <a class="nav-cta" href="#contact">Let's connect</a>
+  </div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="hero-intro">
+        <div class="profile-wrap"><div class="profile-ring"><img class="profile-photo" src="images/manish-profile.png" alt="Manish Kumar Vishwakarma"></div></div>
+        <div><div class="eyebrow"><span class="dot"></span> AWS Cloud & DevOps Engineer · Delhi NCR</div>
+        <div style="color:var(--muted);font-size:.92rem">AWS Certified Solutions Architect · Cloud Support · DevOps · AIOps</div></div>
+      </div>
+      <h1>Cloud infrastructure that <span class="gradient">ships.</span></h1>
+      <p>Building scalable AWS infrastructure, Kubernetes platforms, CI/CD pipelines and AI-powered operations that make systems more reliable, observable and easier to operate.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore my work ↗</a>
+        <a class="btn secondary" href="mailto:manish2801kumar@gmail.com">Email me</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/mkkumar88/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn secondary" href="https://github.com/manishvishwakarma89" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <a class="github-badge" href="https://github.com/manishvishwakarma89" target="_blank" rel="noopener">⌘ github.com/manishvishwakarma89 →</a>
+    </div>
+    <div class="hero-card reveal">
+      <div class="terminal">
+        <div class="terminal-top"><i></i><i></i><i></i></div>
+        <div><span class="prompt">$</span> <span class="cmd">kubectl get infrastructure</span></div>
+        <br>
+        <div><span class="key">cloud</span>: AWS</div>
+        <div><span class="key">orchestration</span>: Kubernetes / EKS</div>
+        <div><span class="key">iac</span>: Terraform</div>
+        <div><span class="key">delivery</span>: GitHub Actions / Jenkins</div>
+        <div><span class="key">gitops</span>: Argo CD</div>
+        <div><span class="key">observability</span>: Prometheus / Grafana</div>
+        <br>
+        <div><span class="comment"># reliability matters</span></div>
+        <div><span class="prompt">status</span>: <span class="cmd">99.9% availability</span></div>
+        <div><span class="prompt">deployments</span>: <span class="cmd">automated</span></div>
+        <div><span class="prompt">infra</span>: <span class="cmd">as code</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+<div class="container">
+  <div class="section-head reveal"><div><div class="kicker">01 / Profile</div><h2>Build reliable.<br>Automate everything.</h2></div><p>My focus sits at the intersection of cloud operations, DevOps automation and production reliability.</p></div>
+  <div class="about-grid">
+    <div class="glass about-card reveal">
+      <p>I'm Manish Kumar Vishwakarma, an AWS Certified Solutions Architect and cloud/DevOps professional with hands-on experience supporting and deploying scalable applications.</p>
+      <p>My work spans AWS, Linux, containers, Kubernetes, infrastructure as code, CI/CD, GitOps and monitoring — with a practical focus on reducing deployment friction and improving availability.</p>
+      <div class="stats">
+        <div class="stat"><strong>99.9%</strong><span>System availability</span></div>
+        <div class="stat"><strong>70%</strong><span>Deployment-time reduction</span></div>
+        <div class="stat"><strong>20%</strong><span>Cloud infrastructure cost reduction</span></div>
+      </div>
+    </div>
+    <div class="glass about-card reveal" id="skills">
+      <div class="kicker">Core stack</div>
+      <div class="skills">
+        <span class="chip">AWS</span><span class="chip">Terraform</span><span class="chip">Kubernetes / EKS</span><span class="chip">Docker</span>
+        <span class="chip">GitHub Actions</span><span class="chip">Jenkins</span><span class="chip">GitLab</span><span class="chip">Argo CD</span>
+        <span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Linux</span><span class="chip">CI/CD</span>
+        <span class="chip">GitOps</span><span class="chip">Infrastructure as Code</span><span class="chip">System Monitoring</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="experience">
+<div class="container">
+  <div class="section-head reveal"><div><div class="kicker">02 / Experience</div><h2>Where I've<br>made impact.</h2></div></div>
+  <div class="timeline">
+    <article class="glass timeline-card reveal">
+      <div class="date">OCT 2024 — JUN 2026</div>
+      <div><div class="role">AWS Cloud Support Staff</div><div class="company">MMTTCC, Ramanujan College · New Delhi</div>
+      <ul><li>Supported a UGC-backed LMS serving hundreds of faculty members, scholars and resource persons.</li><li>Maintained 99.9% availability through proactive system and Kubernetes health monitoring.</li><li>Troubleshot Linux, Kubernetes clusters and pods while improving application and infrastructure reliability.</li></ul></div>
+    </article>
+    <article class="glass timeline-card reveal">
+      <div class="date">OCT 2022 — DEC 2025</div>
+      <div><div class="role">Cloud Support Engineer</div><div class="company">TLC, Ramanujan College · Govindpuri Kalkaji</div>
+      <ul><li>Built and deployed the RCMOOCS learning management system with scalable, secure and automated practices.</li><li>Reduced deployment time by 70%, improved uptime and reduced cloud infrastructure cost by 20%.</li></ul></div>
+    </article>
+    <article class="glass timeline-card reveal">
+      <div class="date">2013 — 2015</div>
+      <div><div class="role">Software Intern</div><div class="company">PNS, IIC, UDSC · University of Delhi</div>
+      <ul><li>Worked on Delhi University websites and ERP portals, including front-end/back-end development.</li><li>Deployed applications on Linux servers and worked with security and firewall administration.</li></ul></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+  <div class="section-head reveal"><div><div class="kicker">03 / Selected work</div><h2>Projects built<br>to prove it.</h2></div><p>Hands-on work across AWS infrastructure, three-tier applications, Kubernetes, MERN, Jenkins CI, Argo CD GitOps, observability and AI-powered operations.</p></div>
+  <div class="projects project-grid-wide">
+    <article class="glass project aiops featured reveal"><span class="project-number">01 · AIOPS / AGENTS / LOCAL K8S</span><h3>AI Ops — Kubernetes & Docker Troubleshooting Agent</h3><p>Built a LangChain agent using a local LLM through Ollama to answer Kubernetes and Docker questions by calling real <b>kubectl</b> and <b>docker</b> commands as tools. Extended the concept toward agents that diagnose cluster health and automate repair workflows on local Kind or Minikube environments.</p><div class="ai-flow"><span>User</span><span>→</span><span>LangChain Agent</span><span>→</span><span>Ollama / Local LLM</span><span>→</span><span>kubectl / docker</span><span>→</span><span>Diagnose</span><span>→</span><span>Repair</span></div><div class="skills"><span class="chip">LangChain</span><span class="chip">Ollama</span><span class="chip">Kubernetes</span><span class="chip">Kind</span><span class="chip">Minikube</span><span class="chip">Docker</span><span class="chip">AIOps</span></div></article>
+    <article class="glass project reveal"><span class="project-number">02 · LMS / 3-TIER</span><h3>RCMOOCS Learning Management System</h3><p>Django-based LMS deployed with Docker and Kubernetes, with GitHub Actions CI/CD, Prometheus and Grafana for delivery, monitoring and observability.</p><div class="skills"><span class="chip">Django</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">CI/CD</span></div></article>
+    <article class="glass project reveal"><span class="project-number">03 · BANKING / 3-TIER</span><h3>AI BankApp</h3><p>Three-tier banking application architecture built around Docker and Kubernetes with GitOps delivery, load balancing and resilient application deployment.</p><div class="skills"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">GitOps</span><span class="chip">Load Balancing</span></div></article>
+    <article class="glass project reveal"><span class="project-number">04 · TRAVEL / MERN / EKS</span><h3>Wanderlust Travel — End-to-End MERN on EKS</h3><p>Deployed an end-to-end three-tier MERN stack travel application on an Amazon EKS cluster. Built the CI pipeline with Jenkins and implemented continuous delivery with Argo CD, following a GitOps-based deployment workflow.</p><div class="ai-flow"><span>Git</span><span>→</span><span>Jenkins CI</span><span>→</span><span>Container Images</span><span>→</span><span>EKS</span><span>←</span><span>Argo CD</span></div><div class="skills"><span class="chip">MongoDB</span><span class="chip">Express</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">AWS EKS</span><span class="chip">Jenkins</span><span class="chip">Argo CD</span><span class="chip">GitOps</span></div></article>
+    
+    
+    
+    <article class="glass project reveal"><span class="project-number">06 · CLOUD / AUTOMATION</span><h3>SkillPulse Go</h3><p>Cloud-oriented application project focused on automation, reliability and production-ready deployment practices.</p><div class="skills"><span class="chip">Cloud</span><span class="chip">Automation</span><span class="chip">DevOps</span></div></article>
+    <article class="glass project reveal"><span class="project-number">07 · DEVSECOPS / IAC</span><h3>Cloud Automation & DevSecOps</h3><p>Reusable infrastructure and delivery workflows using Terraform, GitHub Actions and security tooling to automate provisioning, validation and deployment.</p><div class="skills"><span class="chip">Terraform</span><span class="chip">GitHub Actions</span><span class="chip">Trivy</span><span class="chip">Gitleaks</span></div></article>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="section-head reveal"><div><div class="kicker">04 / Credentials</div><h2>Certifications &<br>education.</h2></div></div>
+  <div class="two-col">
+    <div class="glass cert reveal"><strong>AWS Certified Solutions Architect</strong><span>AWS · Cloud architecture certification</span></div>
+    <div class="glass cert reveal"><strong>AWS Cloud Solution Architect</strong><span>Cloud architecture credential listed on LinkedIn profile</span></div>
+    <div class="glass edu reveal"><strong>Master of Computer Applications — MCA</strong><span>Bharati Vidyapeeth Deemed University, Pune · Information Technology</span></div>
+    <div class="glass edu reveal"><strong>Bachelor of Computer Applications — BCA</strong><span>Sharda Group of Institutions · Information Technology</span></div>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+  <div class="glass contact reveal">
+    <div class="kicker">05 / Contact</div>
+    <h2>Let's build something<br><span class="gradient">reliable.</span></h2>
+    <p>I'm open to cloud, DevOps and AWS-focused opportunities where I can help automate infrastructure, improve reliability and ship better systems.</p>
+    <div class="actions" style="justify-content:center">
+      <a class="btn primary" href="mailto:manish2801kumar@gmail.com">manish2801kumar@gmail.com ↗</a>
+      <a class="btn secondary" href="https://www.linkedin.com/in/mkkumar88/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>© 2026 Manish Kumar Vishwakarma · AWS Cloud & DevOps</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+document.querySelectorAll('.glass').forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`translateY(-7px) perspective(900px) rotateX(${y*-2}deg) rotateY(${x*2}deg)`;
+  });
+  card.addEventListener('mouseleave', ()=>card.style.transform='');
+});
+</script>
+</body>
+</html>
